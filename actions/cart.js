@@ -1,0 +1,103 @@
+"use server";
+
+import { getFetch, postFetch } from "@/utils/fetch";
+import { handleError } from "@/utils/helper";
+import { cookies } from "next/headers";
+
+async function checkCoupon(State, formData) {
+  const code = formData.get("code");
+
+  if (code === "") {
+    return { status: "error", message: "وارد کردن کد کوپن الزامیست." };
+  }
+
+  const token = cookies().get("token");
+  if (!token) {
+    return {
+      status: "error",
+      message: "لطفاً ابتدا وارد حساب کاربری خود شوید.",
+    };
+  }
+  const data = await postFetch(
+    "/check-coupon",
+    { code },
+    { Authorization: `Bearer ${token.value}` }
+  );
+
+  if (data.status === "success") {
+    return {
+      status: "success",
+      message: "کد تخفیف شما اعمال شد.",
+      percent: data.data.percentage,
+      code,
+    };
+  } else {
+    return {
+      status: data.status,
+      message: handleError(data.message),
+    };
+  }
+}
+
+async function getAddresses() {
+  const token = cookies().get("token");
+
+  return await getFetch("/user/addresses", {
+    Authorization: `Bearer ${token.value}`,
+  });
+}
+
+async function payment(State, formData) {
+  const cart = formData.get("cart");
+  const coupon = formData.get("coupon");
+  const address_id = formData.get("address_id");
+
+  if (address_id === "") {
+    return { status: "error", message: "انتخاب آدرس الزامیست." };
+  }
+
+  const token = cookies().get("token");
+  const data = await postFetch(
+    "/payment/send",
+    { cart: JSON.parse(cart), coupon, address_id },
+    { Authorization: `Bearer ${token.value}` }
+  );
+
+  if (data.status === "success") {
+    return {
+      status: "success",
+      message: "در حال انتقال به درگاه پرداخت",
+      url: data.data.url,
+    };
+  } else {
+    return {
+      status: data.status,
+      message: handleError(data.message),
+    };
+  }
+}
+
+async function paymentVerify(trackId, status) {
+
+  const token = cookies().get("token");
+  const data = await postFetch(
+    "/payment/send",
+    { token: trackId, status },
+    { Authorization: `Bearer ${token.value}` }
+  );
+
+  if (data.status === "success") {
+    return {
+      status: "success",
+      message: "در حال انتقال به درگاه پرداخت",
+      url: data.data.url,
+    };
+  } else {
+    return {
+      status: data.status,
+      message: handleError(data.message),
+    };
+  }
+}
+
+export { checkCoupon, getAddresses, payment, paymentVerify };

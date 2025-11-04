@@ -29,7 +29,7 @@ export default function Form() {
             placeholder="نام و نام خانوادگی"
           />
         </div>
-        <div>
+        <div style={{dir: 'ltr!important'}}>
           <input
             name="email"
             type="email"

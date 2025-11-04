@@ -1,7 +1,21 @@
+"use client";
+
+import { addToCart, removeFromCart } from "@/redux/slices/cartSlice";
 import { getBlurDataURL, numberFormat } from "@/utils/helper";
 import Image from "next/image";
+import Link from "next/link";
+import { useDispatch } from "react-redux";
+import { toast } from "react-toastify";
 
-export default function product({ product }) {
+export default function Product({ product }) {
+  const dispatch = useDispatch();
+
+  function handleAddToCart(product) {
+    dispatch(removeFromCart(product.id));
+    dispatch(addToCart({ product, qty: 1 }));
+    toast.success("محصول به سبد خرید اضافه شد!");
+  }
+
   return (
     <div className="box">
       <div>
@@ -18,11 +32,13 @@ export default function product({ product }) {
           />
         </div>
         <div className="detail-box">
-          <h5>{product.name}</h5>
+          <h5>
+            <Link href={`/products/${product.slug}`}>{product.name}</Link>
+          </h5>
           <p>{product.description}</p>
           <div className="options">
             <h6>
-              {product.is_Sale ? (
+              {product.is_sale ? (
                 <>
                   <span>{numberFormat(product.sale_price)}</span>
                   <del className="me-1">{numberFormat(product.price)}</del>
@@ -32,9 +48,9 @@ export default function product({ product }) {
               )}
               <span>تومان</span>
             </h6>
-            <a href="">
+            <button onClick={() => handleAddToCart(product)}>
               <i className="bi bi-cart-fill text-white fs-5"></i>
-            </a>
+            </button>
           </div>
         </div>
       </div>

@@ -1,9 +1,10 @@
-const getFetch = async (url) => {
-    const res = await fetch(`http://localhost:8000/api${url}` , {
+const getFetch = async (url, headers={}) => {
+    const res = await fetch(`${process.env.API_URL}${url}` , {
         cache: 'no-store',
         headers: {
             'Content-Type': 'application/json',
-            'Accept': 'application/json'
+            'Accept': 'application/json',
+            ...headers
         }
     });
 
@@ -15,14 +16,15 @@ const getFetch = async (url) => {
     }
 };
 
-const postFetch = async (url,body) => {
-    const res = await fetch(`http://localhost:8000/api${url}` , {
+const postFetch = async (url,body, headers={}) => {
+    const res = await fetch(`${process.env.API_URL}${url}` , {
         method: 'POST',
         cache: 'no-store',
         body: JSON.stringify(body),
         headers: {
             'Content-Type': 'application/json',
-            'Accept': 'application/json'
+            'Accept': 'application/json',
+            ...headers
         }
     });
 
