@@ -30,7 +30,6 @@ export default function Payment({ cart, coupon, addressId }) {
         title="پرداخت"
         style="user_option btn-auth mt-4"
         pending={isPending}
-        onClick={}
       />
     </form>
   );

@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🐝 Glamour Honey – Fashion E-Commerce Website
 
-## Getting Started
+Glamour Honey یک پروژه وب فروشگاهی مدرن و شیک است که با هدف یادگیری و تمرین `React`، `Next.js`، طراحی رابط کاربری حرفه‌ای و مدیریت کامپوننت‌ها توسعه داده شده است. این پروژه شامل صفحات مختلفی از جمله فروشگاه محصولات، مقالات، پروفایل کاربری، سبد خرید، تسویه حساب (Checkout) و یک داشبورد مدیریت است.
 
-First, run the development server:
+---
+
+## 📌 تکنولوژی‌های استفاده شده
+
+- Next.js (با `create-next-app`)
+- React Hooks
+- CSS و Tailwind CSS برای طراحی
+- Bootstrap (اوایل پروژه – بعداً حذف شد)
+- Axios برای دریافت داده‌ها از سرور
+- Firebase / Laravel API (دریافت اطلاعات کاربران، محصولات و …)
+- مدیریت حالت‌ها با useState, useEffect
+- روتینگ با App Router و useRouter
+
+---
+
+## 🧱 ساختار صفحات اصلی پروژه
+
+| صفحه | توضیحات |
+|-------|---------|
+| Home | صفحه اصلی – معرفی برند و لینک به بخش‌ها |
+| Products | لیست محصولات (کل محصولات + دسته‌بندی‌ها) |
+| Single Product | نمایش جزئیات یک محصول |
+| Articles | لیست مقالات مربوط به مد و فشن |
+| Single Article | نمایش متن و جزئیات کامل یک مقاله |
+| Login / Signup | فرم ورود و عضویت با طراحی حرفه‌ای |
+| Profile | نمایش اطلاعات کاربر، مثل آدرس و سفارش‌ها |
+| Cart | سبد خرید همراه با شمارنده، حذف محصول و محاسبه قیمت |
+| Checkout | ثبت سفارش، خلاصه خرید، انتخاب پرداخت |
+| Dashboard | داشبورد مدیریت با سایدبار شامل: محصولات، سفارشات، کاربران، تنظیمات رنگ |
+
+---
+
+## 🛠️ جزئیات و روند توسعه (Development Progress)
+
+1. ✅ ساخت اسکلت پروژه با create-next-app
+2. ✅ راه‌اندازی صفحات اولیه و روتینگ
+3. ✅ طراحی Navbar و Footer (کاملاً شخصی‌سازی شده بدون Bootstrap)
+4. ✅ ساخت صفحه‌ی محصولات همراه با نمایش همه + دسته‌بندی‌ها
+5. ✅ طراحی کارت محصول با انیمیشن Hover، سایه و استایل حرفه‌ای
+6. ✅ ادغام API برای دریافت لیست محصولات (از Laravel نوشته شده توسط سروش)
+7. ✅ ساخت صفحه مقالات همراه با ArticleCard و رنگ‌بندی خاص (آبی و یاسی)
+8. ✅ ایجاد دیتابیس‌های تستی در مسیرهای users و cart
+9. ✅ ساخت صفحه پروفایل با دیتابیس متصل و طراحی شیک و منظم
+10. ✅ ساخت سبد خرید:
+   - شمارنده تعداد هر محصول
+   - حذف محصول
+   - محاسبه خودکار قیمت‌ها
+   - افکت‌های بصری زیبا و حرفه‌ای
+11. ✅ شروع طراحی صفحه Checkout
+12. ✅ ساخت داشبورد مدیریت با سایدبار Tailwind (شامل دکمه‌های فعال Navigation)
+13. ✅ خطایابی و بهبود تجربه کاربری – مثل خطای key در صفحه سبد خرید
+
+---
+
+## 🎨 طراحی و UI/UX
+
+- پالت رنگ اصلی: آبی ملایم + بنفش یاسی
+- حالت ریسپانسیو برای موبایل و تبلت
+- فونت‌های شکیل برای برندینگ (می‌تونه در ادامه تنظیم بشه)
+- استفاده از افکت‌های سایه، انیمیشن و Hover برای المان‌ها
+- سایدبار داشبورد با Tailwind و دکمه‌های فعال (Active Links)
+
+---
+
+## 📂 ساختار دایرکتوری پروژه
+
+GlamourHoney/
+├── app/
+│   ├── products/
+│   ├── articles/
+│   ├── profile/
+│   ├── cart/
+│   ├── checkout/
+│   ├── dashboard/
+│   ├── globals.css
+├── components/
+│   ├── Navbar.jsx
+│   ├── Footer.jsx
+│   ├── ProductCard.jsx
+│   ├── ArticleCard.jsx
+│   ├── Sidebar.jsx
+├── public/
+└── README.md
+
+---
+
+## 🚀 چطور پروژه رو اجرا کنیم؟
 
 ```bash
+git clone https://github.com/Asall-arm/GlamourhoneyByNext.git
+cd glamour-honey
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

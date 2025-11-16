@@ -81,7 +81,7 @@ async function paymentVerify(trackId, status) {
 
   const token = cookies().get("token");
   const data = await postFetch(
-    "/payment/send",
+    "/payment/verify",
     { token: trackId, status },
     { Authorization: `Bearer ${token.value}` }
   );
